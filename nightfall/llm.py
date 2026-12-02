@@ -55,6 +55,8 @@ def _wrong_address(hh: Household, line: str) -> bool:
     """A kin word (Mum, Dad...) that is not part of the name on the form, or an offer to hold or walk with them."""
     own = {w.lower() for w in re.findall(r"[A-Za-z]+", f"{hh.person_name} {hh.person_full_name}")}
     return any(m.group(1).lower() not in own for m in _KIN.finditer(line)) or bool(_PHYSICAL.search(line))
+
+
 VISION_SYSTEM: Final = (
     "You describe clothing in a single still frame for a missing-person notice. Return JSON only with keys "
     "top_color, top_type, bottom_color, bottom_type, footwear, confidence (0-1). Allowed values: colors {colors}; "

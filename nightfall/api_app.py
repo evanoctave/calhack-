@@ -404,7 +404,10 @@ async def voice_preview(body: PreviewIn) -> dict[str, Any]:
     store = _store()
     hits = [h["text"] for h in await store.memory.search(body.situation, 2)]
     line, source = await asyncio.to_thread(
-        llm.next_line, store.hh, [("system", f"Hi {store.hh.person_name}, it's {store.hh.caregiver_name}."), ("person", body.situation[:200])], hits
+        llm.next_line,
+        store.hh,
+        [("system", f"Hi {store.hh.person_name}, it's {store.hh.caregiver_name}."), ("person", body.situation[:200])],
+        hits,
     )
     return {
         "text": line,
